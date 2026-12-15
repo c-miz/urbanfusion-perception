@@ -54,6 +54,8 @@ print(OUTCOMES, scores.shape, z.shape)
 
 ## 项目结构和验证
 
+[方法与实验说明](EXPERIMENTS.md)包含最后阶段训练、等预算对照与适用范围。[训练入口](perception/train.py)可固定前期模型，使用本地标签重新拟合五个并行预测头及最终组合。
+
 - [模型组合](perception/model.py)、[并行子空间](perception/parallel.py)、[四模态骨干](perception/backbone.py)和[本地校准](perception/calibration.py)。
 - [分项结果](results/transfer_tasks.csv)、[城市结果](results/transfer_cities.csv)、[组合权重](results/weights.csv)和[等规模轮换验证](results/budget_rotation_resampling.csv)。
 - [权重导出](tools/export.py)和[逐点复核](tools/compare.py)用于已有原实验工作区。普通推理只需此仓库与私有发布的权重。

@@ -58,7 +58,7 @@ def mix(pred, names, weights):
 class CityPerception(nn.Module):
     """Load a frozen model. Variants: full (Mix10), equal (three heads), urban8."""
 
-    def __init__(self, weights="weights", variant="full"):
+    def __init__(self, weights="weights", variant="full", parallel_path=None):
         super().__init__()
         if variant not in ("full", "equal", "urban8"):
             raise ValueError("variant must be full, equal or urban8")
@@ -71,7 +71,11 @@ class CityPerception(nn.Module):
 
         self.original = Backbone(read("backbone"))
         ctx = read("context")
-        top = read("parallel")
+        top = (
+            read("parallel")
+            if parallel_path is None
+            else torch.load(parallel_path, weights_only=True, map_location="cpu")
+        )
         self.projection = Projection(ctx["project"])
         tags = {
             "urban8": ["urban8"],
